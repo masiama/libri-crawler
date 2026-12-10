@@ -20,3 +20,7 @@ lint:
 	golangci-lint run
 
 check: ci-check lint
+
+update-deps:
+	go get -u all
+	go mod tidy
