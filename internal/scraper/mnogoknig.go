@@ -107,7 +107,6 @@ func (s *Scraper) MnogoknigBookHandler(ctx context.Context, node *html.Node) ([]
 	image := getAttr(node, "link[@itemprop='image']", "href")
 	title := getMetaContent(node, "name")
 	url := getAttr(node, "link[@itemprop='url']", "href")
-	mpn := getMetaContent(node, "mpn")
 
 	authorNode, _ := htmlquery.Query(node, mnogoknigAuthorLinkXPath)
 	authors := []string{}
@@ -120,11 +119,6 @@ func (s *Scraper) MnogoknigBookHandler(ctx context.Context, node *html.Node) ([]
 		}
 	}
 
-	barcodes := []Barcode{{Type: "isbn", Value: isbn}}
-	if mpn != "" {
-		barcodes = append(barcodes, Barcode{Type: "mpn", Value: mpn})
-	}
-
 	return nil, []ScrapedBook{{
 		ISBN:       isbn,
 		Title:      title,
@@ -132,6 +126,5 @@ func (s *Scraper) MnogoknigBookHandler(ctx context.Context, node *html.Node) ([]
 		Authors:    authors,
 		SourceName: SourceMnogoknig,
 		Images:     map[ImageSide]string{SideFront: image},
-		Barcodes:   barcodes,
 	}}, nil
 }

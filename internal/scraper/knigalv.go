@@ -96,6 +96,7 @@ func processNode(n *html.Node) []ScrapedBook {
 		}
 		if mainISBN == "" {
 			mainISBN = isbn
+			continue
 		}
 		barcodes = append(barcodes, Barcode{Type: "isbn", Value: isbn})
 	}
@@ -106,10 +107,6 @@ func processNode(n *html.Node) []ScrapedBook {
 	mpn := getMetaContent(n, "mpn")
 	if mpn != "" {
 		barcodes = append(barcodes, Barcode{Type: "mpn", Value: mpn})
-	}
-	sku := getMetaContent(n, "sku")
-	if sku != "" {
-		barcodes = append(barcodes, Barcode{Type: "sku", Value: sku})
 	}
 
 	return []ScrapedBook{{

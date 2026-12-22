@@ -144,11 +144,6 @@ func (s *Scraper) AzonBookHandler(ctx context.Context, node *html.Node) ([]Task,
 		}
 	}
 
-	barcodes := []Barcode{{Type: "isbn", Value: isbn}}
-	if sku := azonMeta(node, "product:retailer_item_id"); sku != "" {
-		barcodes = append(barcodes, Barcode{Type: "sku", Value: sku})
-	}
-
 	return nil, []ScrapedBook{{
 		ISBN:       isbn,
 		Title:      title,
@@ -156,7 +151,6 @@ func (s *Scraper) AzonBookHandler(ctx context.Context, node *html.Node) ([]Task,
 		Authors:    authors,
 		SourceName: SourceAzon,
 		Images:     map[ImageSide]string{SideFront: image},
-		Barcodes:   barcodes,
 	}}, nil
 }
 

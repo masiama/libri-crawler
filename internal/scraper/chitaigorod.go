@@ -94,6 +94,7 @@ func (s *Scraper) ChitaiGorodBookHandler(ctx context.Context, node *html.Node) (
 		}
 		if mainISBN == "" {
 			mainISBN = isbn
+			continue
 		}
 		barcodes = append(barcodes, Barcode{Type: "isbn", Value: isbn})
 	}
