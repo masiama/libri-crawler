@@ -36,7 +36,7 @@ type ScrapedBook struct {
 	Authors    []string             `json:"authors"`
 	URL        string               `json:"url"`
 	SourceName SourceName           `json:"sourceName"`
-	Barcodes   []Barcode            `json:"barcodes,omitempty"`
+	Barcodes   []Barcode            `json:"barcodes"`
 	Images     map[ImageSide]string `json:"-"`
 }
 

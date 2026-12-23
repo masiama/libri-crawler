@@ -88,6 +88,9 @@ func (c *Client) IsBookURLKnown(ctx context.Context, bookURL string) (bool, erro
 }
 
 func (c *Client) PublishBook(ctx context.Context, crawlID int64, book scraper.ScrapedBook) error {
+	if book.Barcodes == nil {
+		book.Barcodes = []scraper.Barcode{}
+	}
 	return c.publish(ctx, CrawlerEvent{Type: EventBook, CrawlID: crawlID, Book: &book})
 }
 
